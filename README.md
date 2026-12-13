@@ -1,26 +1,36 @@
-# Raza AI – Android starter app
+# Raza AI v2 — Android voice + chat assistant
 
-A simple Android Studio project for a voice + chat phone assistant.
+## What's new in v2
+- Refreshed dark chat interface
+- Voice input language selector: English and Urdu (device speech recognition support required)
+- Text-to-speech replies with an on/off setting
+- Local phone commands: launch installed apps, media volume, mute, brightness, camera, time, Wi-Fi settings and Bluetooth settings
+- Optional real AI chat through a separate HTTPS backend
+- Backend example keeps the provider API key off the phone
 
-## Included commands
-- `open WhatsApp` / `open YouTube` (matches installed launcher apps)
-- `volume up`, `volume down`, `mute`
-- `brightness high`, `brightness low` (requires the special Modify system settings permission)
-- `camera`
-- `what time is it`
-- `Wi-Fi settings`, `Bluetooth settings`
-- `help`
-
-## Build
-1. Install Android Studio on a computer.
-2. Choose **Open** and select this `RazaAI_Android` folder.
-3. Let Gradle sync. Use JDK 17 if prompted.
+## Build the Android app
+1. Install Android Studio.
+2. Open this folder as an existing project.
+3. Allow Gradle sync (JDK 17 recommended).
 4. Connect your Android phone with USB debugging enabled, or use an emulator.
 5. Press Run.
 
-## Notes
-- This is a local command-based starter, not yet a cloud generative-AI chatbot. It does not send your conversations anywhere.
-- Android deliberately restricts some actions. Wi-Fi and Bluetooth changes open Android's own settings panels instead of silently changing system state.
-- Brightness asks for the Android special permission when first used.
-- Voice recognition may use the speech service configured on your phone and may require internet.
-- Do not put private API keys directly in an Android app. A later AI-chat upgrade should use a secure backend.
+## Enable full AI chat
+The Android app is deliberately not shipped with an API key. Deploy the example in `backend/` to a trusted HTTPS server:
+1. Install Node.js 18+ on your server.
+2. In `backend/`, run `npm install`.
+3. Set `AI_API_URL`, `AI_API_KEY`, and `AI_MODEL` as server environment variables.
+4. Run `npm start`.
+5. In the app, open Settings (⚙), paste your HTTPS endpoint ending in `/chat`, and save.
+
+The backend example expects an OpenAI-compatible Chat Completions API. Adjust `server.js` if your provider uses a different API format. Never place your secret API key in the Android app or share it in chat.
+
+## Phone permissions and Android limitations
+- Microphone: requested the first time voice input is used.
+- Brightness: Android may ask you to grant “Modify system settings”.
+- Wi-Fi/Bluetooth: opens Android system settings; Android does not let ordinary apps silently toggle these on modern versions.
+- This app does not provide hidden monitoring, bypass lock screens, or remotely control your device.
+- Voice recognition availability and Urdu support depend on speech services installed on your phone.
+
+## Current status
+This is a source project, not a signed APK. Build it in Android Studio to create/install an APK. No AI backend is included or hosted automatically.
